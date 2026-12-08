@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eng Jing Ting — Software Engineer · Full-Stack · QA · Business Analyst</title>
+  <meta
+    name="description"
+    content="Portfolio of Eng Jing Ting — Information Systems Engineering graduate with First Class Honours (CGPA 3.80/4.00), combining full-stack development, AI integration, software validation, and business logic implementation."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Eng Jing Ting Home">
+        <span class="brand-dot"></span>
+        <span class="brand-text">eng.jingting</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#qa-portfolio">QA Portfolio</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Toggle Dark / Light mode"
+        >
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☀️</span>
+        </button>
+        <a
+          href="#contact"
+          class="btn btn-primary btn-sm"
+          id="navResumeBtn"
+        >
+          Resume PDF
+        </a>
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#qa-portfolio">QA Portfolio</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>Malaysia · Open to Full-Time IT Opportunities</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I’m <span class="gradient-text">Eng Jing Ting</span>.
+          </h1>
+
+          <p class="hero-subtitle" id="heroRoleHeadline">
+            Information Systems Engineering graduate with <strong>First Class Honours</strong>, combining full-stack development experience, AI integration, software validation, and business logic implementation.
+          </p>
+
+          <p class="hero-bio" id="heroRoleSummary">
+            A Software Development graduate from Universiti Tunku Abdul Rahman (UTAR), with hands-on industry experience developing application features, integrating AI APIs, troubleshooting software issues, and working with rule-driven business logic.
+          </p>
+
+          <!-- Multi-Role Lens Switcher -->
+          <div class="role-lens-box" role="region" aria-label="Multi-Role lens selector">
+            <div class="role-lens-header">
+              <span class="mono-label">MULTI-ROLE LENS</span>
+              <span class="role-lens-hint">Tailor highlights to match the position you’re hiring for</span>
+            </div>
+            <div class="role-tabs" role="tablist" aria-label="Target IT role">
+              <button type="button" class="role-tab active" role="tab" aria-selected="true" data-role="all">
+                All Roles
+              </button>
+              <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="dev">
+                SE / Developer
+              </button>
+              <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="qa">
+                QA Engineer
+              </button>
+              <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="ba">
+                Business Analyst
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#qa-portfolio" class="btn btn-secondary">QA Portfolio</a>
+            <a href="#contact" class="btn btn-ghost" id="heroGithubBtn">
+              GitHub
+            </a>
+            <a href="#contact" class="btn btn-ghost" id="heroLinkedinBtn">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Snapshot Card -->
+        <aside class="hero-card" aria-label="Quick profile snapshot">
+          <div class="card-header-bar">
+            <span class="window-dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="mono-label">profile.summary</span>
+          </div>
+          <div class="snapshot-body">
+            <div class="metric-grid">
+              <div class="metric-item">
+                <span class="metric-value">3.80 / 4.00</span>
+                <span class="metric-label">CGPA · First Class Honours</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">Intern → PT</span>
+                <span class="metric-label">Asterisk Digital (Nyxhub)</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">4 Featured</span>
+                <span class="metric-label">Full-Stack · Android · AI · XR</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">3 Languages</span>
+                <span class="metric-label">English · Chinese · Malay</span>
+              </div>
+            </div>
+
+            <div class="lens-focus-card" id="lensFocusCard">
+              <div class="lens-focus-tag" id="lensFocusTag">Multi-Role Fit</div>
+              <p class="lens-focus-text" id="lensFocusText">
+                Fresh graduate combining hands-on full-stack development, structured troubleshooting, and business rule implementation.
+              </p>
+            </div>
+
+            <ul class="quick-meta">
+              <li><span>Degree</span><strong>B.Info.Sys.Eng (Hons), UTAR</strong></li>
+              <li><span>Location</span><strong id="metaLocation">Malaysia · Open to Relocate</strong></li>
+              <li><span>Availability</span><strong>Full-Time IT Roles</strong></li>
+              <li><span>Email</span><strong>jting0311@gmail.com</strong></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label">01 / WORK EXPERIENCE</span>
+          <h2>Industry Experience</h2>
+          <p class="section-desc">
+            Hands-on industry experience at Asterisk Digital (Nyxhub) across both Full-Stack Developer Intern and Part-Time Developer roles.
+          </p>
+        </div>
+
+        <div class="timeline" id="experienceList">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="mono-label">02 / FEATURED PROJECTS</span>
+            <h2>Projects &amp; Case Studies</h2>
+            <p class="section-desc">
+              Verified software builds with architecture notes, implementation details, and Dev / QA / BA perspectives. Select any project to inspect the full case study.
+            </p>
+          </div>
+          <div class="active-lens-badge">
+            Active lens: <strong id="projectsLensLabel">All Roles</strong>
+          </div>
+        </div>
+
+        <!-- Featured Projects Grid -->
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- NDA-Safe Industry Case Study -->
+        <div class="subsection" id="industry-case-study">
+          <div class="subsection-head">
+            <span class="mono-label">INDUSTRY CASE STUDY · NDA-SAFE</span>
+            <h3>Asterisk Digital (Nyxhub) — Enterprise Application Contributions</h3>
+            <p class="section-desc">
+              High-level summary of areas I personally contributed to during my internship and part-time role. Proprietary code, customer data, and internal screens are omitted.
+            </p>
+          </div>
+          <div id="industryCaseStudyContainer">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Additional Academic Projects (Compact Historical Coursework) -->
+        <div class="subsection" id="academic-projects">
+          <div class="subsection-head">
+            <span class="mono-label">ADDITIONAL ACADEMIC PROJECTS · HISTORICAL COURSEWORK</span>
+            <h3>Foundational University Coursework</h3>
+            <p class="section-desc">
+              Earlier coursework completed during my degree. Original source archives and screenshots are no longer retained; summarized concisely to reflect foundational database, low-code, and C++ training.
+            </p>
+          </div>
+          <div class="academic-grid" id="academicProjectsGrid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QA Automation & Manual Testing Portfolio Section -->
+    <section class="section" id="qa-portfolio">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="mono-label">03 / QA AUTOMATION PORTFOLIO · INDEPENDENT PROJECT</span>
+            <h2>E-commerce Website – QA Automation Testing</h2>
+            <p class="section-desc">
+              Independent QA Automation &amp; Manual Testing project using JavaScript, Playwright (UI + API), Page Object Model, and GitHub Actions CI — clearly separated from my developer employment experience.
+            </p>
+          </div>
+          <div class="qa-status-pill qa-status-verified" id="qaOverallStatus">
+            Verified Run: 34 / 34 Automated Passed
+          </div>
+        </div>
+
+        <!-- QA Project Overview Banner -->
+        <div class="card qa-overview-banner">
+          <div class="qa-overview-meta">
+            <div>
+              <span class="mono-label">PROJECT TYPE</span>
+              <strong>Independent QA Automation Project</strong>
+            </div>
+            <div>
+              <span class="mono-label">ROLE</span>
+              <strong>QA Automation Tester</strong>
+            </div>
+            <div>
+              <span class="mono-label">TARGETS</span>
+              <strong>SauceDemo (UI) · DummyJSON (API)</strong>
+            </div>
+            <div>
+              <span class="mono-label">TECH STACK</span>
+              <strong>JavaScript · Playwright · Node.js · GitHub Actions</strong>
+            </div>
+          </div>
+          <p class="qa-overview-desc">
+            Designed and executed manual and automated tests for e-commerce workflows, including authentication, product browsing, shopping cart, checkout and REST API behavior.
+          </p>
+        </div>
+
+        <!-- QA Metrics Dashboard (Real Execution Data) -->
+        <div class="qa-dashboard" id="qaDashboard" aria-label="QA Test Execution Dashboard">
+          <!-- Populated dynamically from real execution data in app.js -->
+        </div>
+
+        <!-- 10-Tab QA Workspace -->
+        <div class="qa-workspace card">
+          <div class="qa-tabs" role="tablist" aria-label="QA Portfolio sections">
+            <button type="button" class="qa-tab active" role="tab" aria-selected="true" data-qa-tab="overview">Overview</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="strategy">Test Strategy</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="manual">Manual Test Cases</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="ui">UI Automation</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="api">API Testing</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="execution">Execution Results</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="bugs">Bug Reports</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="evidence">Test Evidence</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="summary">Test Summary</button>
+            <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qa-tab="github">GitHub Repository</button>
+          </div>
+
+          <div class="qa-panel" id="qaPanel" role="tabpanel">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label">04 / TECHNICAL &amp; ANALYTICAL SKILLS</span>
+          <h2>Verified Skills Matrix</h2>
+          <p class="section-desc">
+            Every listed skill is backed by verified coursework, industry contributions, or inspected project source code. Categories highlight dynamically based on the active Role Lens.
+          </p>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Activities Section -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-label">05 / EDUCATION &amp; LEADERSHIP</span>
+          <h2>Academic Background</h2>
+        </div>
+
+        <div class="edu-grid">
+          <article class="card edu-card">
+            <div class="edu-top">
+              <div>
+                <h3>Bachelor of Information Systems Engineering (Honours)</h3>
+                <p class="org">Universiti Tunku Abdul Rahman (UTAR) · Kampar, Perak</p>
+              </div>
+              <span class="date-badge">Oct 2023 – Oct 2026</span>
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Major:</strong> Software Development</li>
+              <li><strong>Academic Standing:</strong> CGPA <strong>3.80 / 4.00</strong> — First Class Honours</li>
+            </ul>
+            <div class="coursework">
+              <span class="mono-label">RELEVANT COURSEWORK</span>
+              <div class="chip-row">
+                <span class="chip">Data Structures</span>
+                <span class="chip">Object-Oriented Programming</span>
+                <span class="chip">Mobile Application Development</span>
+                <span class="chip">Software Engineering Principles</span>
+                <span class="chip">Artificial Intelligence Techniques</span>
+                <span class="chip">Graphics Programming for Extended Reality</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="edu-side-stack">
+            <article class="card edu-card">
+              <div class="edu-top">
+                <div>
+                  <h3>Foundation in Arts</h3>
+                  <p class="org">Universiti Tunku Abdul Rahman (UTAR)</p>
+                </div>
+                <span class="date-badge">Oct 2022 – May 2023</span>
+              </div>
+              <p class="muted-text">CGPA: <strong>3.88 / 4.00</strong> · President’s List</p>
+            </article>
+
+            <article class="card edu-card">
+              <div class="edu-top">
+                <div>
+                  <h3>Committee Member — Finance &amp; Investment Society</h3>
+                  <p class="org">Universiti Tunku Abdul Rahman (UTAR)</p>
+                </div>
+                <span class="date-badge">Oct 2024 – Oct 2025</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Organized finance-related talks and workshops, coordinating with industry speakers.</li>
+                <li>Assisted in event planning, logistics, and member engagement coordination.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-left">
+            <span class="mono-label">06 / CONTACT</span>
+            <h2>Open to Full-Time IT Opportunities in Malaysia.</h2>
+            <p class="section-desc">
+              Looking for fresh graduate or junior roles in Software Engineering, Full-Stack Development, QA Engineering, or Business / IT Analysis.
+            </p>
+
+            <div class="contact-actions">
+              <a href="mailto:jting0311@gmail.com" class="btn btn-primary">
+                Email Me
+              </a>
+              <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+                Copy Email
+              </button>
+              <a href="#contact" class="btn btn-ghost" id="contactResumeBtn">
+                Download Resume (PDF)
+              </a>
+            </div>
+            <p class="copy-toast" id="copyToast" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-right">
+            <div class="contact-info-item">
+              <span class="mono-label">EMAIL</span>
+              <a href="mailto:jting0311@gmail.com">jting0311@gmail.com</a>
+            </div>
+            <div class="contact-info-item">
+              <span class="mono-label">PHONE</span>
+              <a href="tel:+60109635299">+60 10 9635299</a>
+            </div>
+            <div class="contact-info-item">
+              <span class="mono-label">PROFILES</span>
+              <div class="profile-links">
+                <a href="#contact" id="contactGithubLink">GitHub (Configure in app.js)</a>
+                <a href="#contact" id="contactLinkedinLink">LinkedIn (Configure in app.js)</a>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <span class="mono-label">LANGUAGES</span>
+              <span>English · Chinese · Malay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="yearNow">2026</span> Eng Jing Ting. Multi-Role Software &amp; QA Engineering Portfolio.</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label" id="modalCategory">CASE STUDY</span>
+          <h3 id="modalTitle">Project Title</h3>
+          <p class="muted-text" id="modalPeriod"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-media" id="modalMedia">
+          <!-- Real screenshot or honest text/architecture summary -->
+        </div>
+
+        <div class="modal-details-grid" id="modalDetailsGrid">
+          <!-- Overview, Problem Statement, Architecture, Challenges -->
+        </div>
+
+        <div class="modal-tech chip-row" id="modalTech"></div>
+
+        <!-- 3-Perspective Tabs -->
+        <div class="modal-tabs" role="tablist" aria-label="Project role perspectives">
+          <button type="button" class="modal-tab active" data-modal-lens="dev">SE / Dev Perspective</button>
+          <button type="button" class="modal-tab" data-modal-lens="qa">QA &amp; Validation</button>
+          <button type="button" class="modal-tab" data-modal-lens="ba">BA &amp; Business Logic</button>
+        </div>
+
+        <div class="modal-lens-panel" id="modalLensPanel"></div>
+
+        <div class="modal-links" id="modalLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
