@@ -107,8 +107,8 @@ const FEATURED_PROJECTS = [
     tech: ["Kotlin", "Android Studio", "Firebase Auth", "Cloud Firestore", "Gemini API", "Rule-Based Logic"],
     image: "", // Optional real screenshot: e.g. "./assets/fyp-preview.png"
     archNodes: ["Kotlin Android App", "Firebase Auth + Firestore", "Gemini API (+ Fallback Bank)", "Rule Engine (<40 / 40–69 / 70+)"],
-    visualCaption: "System Workflow Summary (Attach Android app screenshots in app.js when ready)",
-    githubUrl: "",
+    visualCaption: "System Workflow Overview",
+    githubUrl: "https://github.com/jting0311/PersonalizedLearningPath",
     demoUrl: "",
     details: {
       overview:
@@ -207,7 +207,7 @@ const FEATURED_PROJECTS = [
     tech: ["Unity", "Marker-Based AR", "Interactive 3D Objects", "Animations"],
     image: "",
     archNodes: ["Camera Feed", "Physical Marker Detection", "Unity AR Tracking", "3D Object & Animation Overlay"],
-    visualCaption: "AR Pipeline Summary (Attach real demo screenshot/video in app.js when available)",
+    visualCaption: "Marker-Based AR Pipeline Overview",
     githubUrl: "",
     demoUrl: "",
     details: {
@@ -527,20 +527,13 @@ function applySiteConfig() {
 function configureOptionalLink(el, url, activeText, placeholderText, toastMessage) {
   if (!el) return;
   if (url) {
+    el.style.display = "";
     el.href = url;
     el.textContent = activeText;
     el.setAttribute("target", "_blank");
     el.setAttribute("rel", "noopener noreferrer");
   } else {
-    el.href = "#contact";
-    el.removeAttribute("target");
-    el.removeAttribute("rel");
-    el.textContent = placeholderText;
-    el.addEventListener("click", (e) => {
-      e.preventDefault();
-      showToast(toastMessage);
-      $("#contact").scrollIntoView({ behavior: "smooth" });
-    });
+    el.style.display = "none";
   }
 }
 
@@ -1217,7 +1210,7 @@ function openProjectModal(projectId) {
       `<a class="btn btn-secondary btn-sm" href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer">View Source on GitHub ↗</a>`
     );
   } else {
-    links.push(`<span class="chip">Repository link: Not published yet (configure in app.js)</span>`);
+    links.push(`<span class="chip">Academic project · Source available upon request</span>`);
   }
   if (proj.demoUrl) {
     links.push(
