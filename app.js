@@ -29,17 +29,17 @@ const ROLE_LENSES = {
     headline:
       "Software & Full-Stack Developer focused on <strong>frontend &amp; backend implementation</strong>, <strong>API integration</strong>, and <strong>maintainable application logic</strong>.",
     summary:
-      "Industry experience as a Full-Stack Developer Intern and Part-Time Developer at Asterisk Digital (Nyxhub), complemented by a .NET 10 + React 19 + PostgreSQL Stock Management Web App and a Kotlin + Firebase + Gemini API Android FYP.",
+      "Industry experience as a Full-Stack Developer Intern and Part-Time Developer at Asterisk Digital (Nyxhub), complemented by a Kotlin + Firebase + Gemini API Android FYP, reinforcement learning, and Unity AR projects.",
     focusTag: "Software Engineer / Developer Lens",
     focusText:
-      "Emphasizes full-stack architecture, REST APIs, database modeling (PostgreSQL, MySQL, Firestore), Kotlin/Android development, unit testing (xUnit), and structured debugging."
+      "Emphasizes full-stack feature development, REST APIs, database integration (MySQL, Firebase / Firestore), Kotlin/Android development, JavaScript/React/Node.js, and structured debugging."
   },
   qa: {
     label: "QA Engineer",
     headline:
       "Detail-oriented graduate combining <strong>developer-side troubleshooting</strong> with an <strong>independent Playwright UI &amp; API QA Automation Portfolio</strong>.",
     summary:
-      "My industry roles were in software development—where I investigated defects, validated business logic, and worked with unit-tested modules. Independently, I built a JavaScript + Playwright QA Automation project (34 automated UI & API tests, 44 documented cases, GitHub Actions CI).",
+      "My industry roles were in software development—where I investigated defects, validated business logic, and supported issue resolution. Independently, I built a JavaScript + Playwright QA Automation project (34 automated UI & API tests, 44 documented cases, GitHub Actions CI).",
     focusTag: "QA Engineer Lens (QA Portfolio Prioritized Below)",
     focusText:
       "Highlights Playwright UI & API automation, Page Object Model, manual test design, edge-case validation, and transparent execution reporting—clearly distinguishing independent QA practice from prior developer employment."
@@ -52,7 +52,7 @@ const ROLE_LENSES = {
       "While my formal titles have been in software development, my work regularly involved interpreting business requirements, modeling ownership/hierarchy workflows, and implementing rule-based logic.",
     focusTag: "Business Analyst / IT Analyst Lens",
     focusText:
-      "Emphasizes requirement understanding, business rule modeling (e.g., adaptive learning thresholds, inventory & leave workflows), SQL data literacy, and clear trilingual communication (EN · CN · BM)."
+      "Emphasizes requirement understanding, business rule modeling (e.g., adaptive learning thresholds, ownership & leave workflows), SQL data literacy, and clear trilingual communication (EN · CN · BM)."
   }
 };
 
@@ -97,72 +97,8 @@ const EXPERIENCES = [
 
 const FEATURED_PROJECTS = [
   {
-    id: "stock-management-web-app",
-    number: "PROJECT 01",
-    category: "FULL-STACK DEVELOPMENT",
-    title: "Stock Management Web Application",
-    period: "Personal Full-Stack Project · Verified from Source",
-    shortDesc:
-      "Generic inventory and POS web application built with .NET 10 Web API, .NET Aspire, EF Core 10, PostgreSQL, Docker, and React 19 + Vite + Tailwind CSS v4.",
-    tech: [
-      ".NET 10 (C#)",
-      ".NET Aspire",
-      "EF Core 10",
-      "PostgreSQL",
-      "Docker",
-      "React 19",
-      "Vite",
-      "Tailwind CSS v4",
-      "Zustand",
-      "xUnit"
-    ],
-    image: "", // Optional real screenshot: e.g. "./assets/stock-dashboard.png"
-    archNodes: ["React 19 + Vite", ".NET 10 API (DDD)", "EF Core 10", "PostgreSQL (Docker)"],
-    visualCaption: "Architecture Summary (Attach real app screenshots in app.js when ready)",
-    githubUrl: "", // Configure if public repo is available
-    demoUrl: "",
-    details: {
-      overview:
-        "A web-based inventory and POS management system designed for small retail businesses to track products, configurable units and conversions, multi-location stock balances, sales, returns, payments, suppliers, CSV/Excel imports, and runtime settings.",
-      problem:
-        "Small retail operations often struggle with unit-conversion errors (e.g., cartons vs. individual units), inconsistent stock balances under concurrent checkout, and manual pricing mistakes across locations.",
-      architecture:
-        "DDD-layered .NET 10 backend (Domain, Application, Infrastructure, API, ServiceDefaults, AppHost) orchestrated by .NET Aspire with containerized PostgreSQL and PgAdmin, paired with a React 19 + Vite SPA using Zustand state management, Axios API services, and EN / zh-TW localization.",
-      features: [
-        "Authentication with JWT stored in httpOnly cookies and BCrypt password hashing.",
-        "Products, categories, suppliers, and configurable units of measure with conversion factors and barcode lookup.",
-        "Multi-location Stock In (weighted average cost recalculation), Stock Out, adjustments, and transaction ledger.",
-        "POS Sales checkout with authoritative server-side pricing, atomic stock deduction, receipts, and cumulative returns.",
-        "CSV/Excel import workflow with validation, preview, and commit, plus Dashboard low-stock alerts."
-      ],
-      contributions:
-        "Designed and implemented end-to-end backend services, EF Core 10 code-first schema and migrations, React pages/stores, bilingual localization (EN + zh-TW), and service-level unit tests.",
-      challenges:
-        "Preventing race conditions during concurrent stock updates was addressed using PostgreSQL xmin optimistic concurrency tokens with a 3-retry loop and standardized 409 Conflict responses via ExceptionHandlingMiddleware.",
-      testing:
-        "Verified with 41 passing xUnit unit tests across 7 service suites (ProductServiceTests, CategoryServiceTests, StockServiceTests, SaleServiceTests, AuthServiceTests, ImportServiceTests, DashboardServiceTests)."
-    },
-    lenses: {
-      dev: [
-        "Built a DDD-layered .NET 10 Web API with EF Core 10, PostgreSQL (containerized via Docker & .NET Aspire), and a React 19 + Vite + Tailwind CSS v4 frontend.",
-        "Implemented JWT httpOnly cookie authentication, server-side authoritative pricing, weighted average cost calculation, and PostgreSQL xmin optimistic concurrency.",
-        "Added EN + zh-TW localization via Microsoft.Extensions.Localization and react-i18next."
-      ],
-      qa: [
-        "Validated core business logic with 41 passing xUnit tests covering active/soft-delete filtering, unit conversion, insufficient stock handling, payment validation, and cumulative returns.",
-        "Implemented structured exception mapping (NotFoundException → 404, InsufficientStockException → 409, DbUpdateConcurrencyException → 409).",
-        "Built pre-commit CSV/Excel import validation and preview to catch unknown SKUs or invalid units before persisting."
-      ],
-      ba: [
-        "Modeled retail workflows spanning suppliers, multi-unit conversions, location-aware inventory ledgers, POS checkout, returns, and runtime store settings.",
-        "Enforced authoritative server-side pricing and stock snapshots to preserve historical auditability of sales and returns.",
-        "Defined clear low-stock alert thresholds and dashboard KPIs for daily store operations."
-      ]
-    }
-  },
-  {
     id: "learning-path-fyp",
-    number: "PROJECT 02",
+    number: "PROJECT 01",
     category: "ANDROID DEVELOPMENT & AI INTEGRATION",
     title: "Personalized Learning Path Recommendation System",
     period: "Oct 2025 – Oct 2026 · Final Year Project (UTAR)",
@@ -214,7 +150,7 @@ const FEATURED_PROJECTS = [
   },
   {
     id: "double-dqn-game",
-    number: "PROJECT 03",
+    number: "PROJECT 02",
     category: "ARTIFICIAL INTELLIGENCE / REINFORCEMENT LEARNING",
     title: "Double Deep Q-Network (Double DQN) Platform Game",
     period: "Jun 2026 – Sep 2026 · Academic Project",
@@ -262,7 +198,7 @@ const FEATURED_PROJECTS = [
   },
   {
     id: "marker-based-ar",
-    number: "PROJECT 04",
+    number: "PROJECT 03",
     category: "EXTENDED REALITY / UNITY",
     title: "Marker-Based Augmented Reality Experience",
     period: "Jun 2026 – Sep 2026 · Academic Project",
@@ -447,12 +383,12 @@ const SKILL_GROUPS = [
   {
     title: "Programming Languages",
     roles: ["dev", "qa"],
-    items: ["JavaScript", "Kotlin", "Python", "C++", "C#", "SQL"]
+    items: ["Java", "JavaScript", "Kotlin", "Python", "C++", "SQL"]
   },
   {
     title: "Web Development",
     roles: ["dev"],
-    items: ["React", "Node.js", ".NET 10 Web API", "Tailwind CSS", "REST APIs", "Frontend Development", "Backend Development"]
+    items: ["React", "Node.js", "REST APIs", "Frontend Development", "Backend Development"]
   },
   {
     title: "Mobile Development",
@@ -467,7 +403,7 @@ const SKILL_GROUPS = [
   {
     title: "Database",
     roles: ["dev", "ba", "qa"],
-    items: ["MySQL", "PostgreSQL", "Firebase / Firestore", "Entity Framework Core 10"]
+    items: ["MySQL", "Firebase / Firestore"]
   },
   {
     title: "QA & Test Automation",
@@ -479,7 +415,6 @@ const SKILL_GROUPS = [
       "Test Case Design",
       "Input Validation",
       "Edge-Case Analysis",
-      "xUnit Unit Testing",
       "Troubleshooting & Bug Reporting"
     ]
   },
@@ -491,7 +426,7 @@ const SKILL_GROUPS = [
   {
     title: "Tools & CI/CD",
     roles: ["dev", "qa", "ba"],
-    items: ["Git", "GitHub", "GitHub Actions", "Android Studio", "Unity", "Docker", ".NET Aspire"]
+    items: ["Git", "GitHub", "GitHub Actions", "Android Studio", "Unity", "Microsoft Office"]
   }
 ];
 
