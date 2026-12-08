@@ -105,7 +105,7 @@ const FEATURED_PROJECTS = [
     shortDesc:
       "Android learning app built with Kotlin, Firebase Auth, Cloud Firestore, and Gemini API — featuring AI-generated summaries/quizzes with a fallback question bank and transparent rule-based level recommendations.",
     tech: ["Kotlin", "Android Studio", "Firebase Auth", "Cloud Firestore", "Gemini API", "Rule-Based Logic"],
-    image: "", // Optional real screenshot: e.g. "./assets/fyp-preview.png"
+    image: "./assets/fyp-rewards.png",
     archNodes: ["Kotlin Android App", "Firebase Auth + Firestore", "Gemini API (+ Fallback Bank)", "Rule Engine (<40 / 40–69 / 70+)"],
     visualCaption: "System Workflow Overview",
     githubUrl: "https://github.com/jting0311/PersonalizedLearningPath",
