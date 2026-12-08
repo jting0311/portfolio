@@ -8,7 +8,7 @@ const SITE_CONFIG = {
   phone: "+60 10 9635299",
   location: "Malaysia · Open to Full-Time IT Opportunities",
   githubUrl: "https://github.com/jting0311",
-  linkedinUrl: "", // Configure: e.g. "https://www.linkedin.com/in/your-profile"
+  linkedinUrl: "https://www.linkedin.com/in/jing-ting-eng-b2a100354/",
   resumePdfUrl: "./assets/Eng_Jing_Ting_Resume.pdf",
   qaRepoUrl: "https://github.com/jting0311/qa-automation-portfolio"
 };
