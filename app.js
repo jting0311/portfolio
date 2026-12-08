@@ -9,7 +9,7 @@ const SITE_CONFIG = {
   location: "Malaysia · Open to Full-Time IT Opportunities",
   githubUrl: "https://github.com/jting0311",
   linkedinUrl: "", // Configure: e.g. "https://www.linkedin.com/in/your-profile"
-  resumePdfUrl: "", // Configure: e.g. "./assets/Eng_Jing_Ting_Resume.pdf"
+  resumePdfUrl: "./assets/Eng_Jing_Ting_Resume.pdf",
   qaRepoUrl: "https://github.com/jting0311/qa-automation-portfolio"
 };
 
