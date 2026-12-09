@@ -383,12 +383,12 @@ const SKILL_GROUPS = [
   {
     title: "Programming Languages",
     roles: ["dev", "qa"],
-    items: ["Java", "JavaScript", "TypeScript", "Kotlin", "Python", "C#", "C++", "PHP", "SQL", "HTML", "CSS"]
+    items: ["JavaScript", "TypeScript", "Java", "Kotlin", "Python", "C#", "C++", "PHP", "SQL"]
   },
   {
     title: "Web Development",
     roles: ["dev"],
-    items: ["React", "Node.js", "REST APIs", "Frontend Development", "Backend Development"]
+    items: ["React", "Node.js", "REST APIs", "HTML", "CSS", "Frontend Development", "Backend Development"]
   },
   {
     title: "Mobile Development",
