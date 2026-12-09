@@ -6,7 +6,7 @@
   <style>
     @page {
       size: A4;
-      margin: 12mm 14mm;
+      margin: 9.5mm 13mm;
     }
     * {
       box-sizing: border-box;
@@ -15,25 +15,25 @@
       margin: 0;
       font-family: Arial, Calibri, "Helvetica Neue", sans-serif;
       color: #111827;
-      font-size: 9.5pt;
-      line-height: 1.38;
+      font-size: 9pt;
+      line-height: 1.32;
       background: #ffffff;
     }
     header {
       text-align: center;
       border-bottom: 1.5px solid #1e293b;
-      padding-bottom: 7px;
-      margin-bottom: 9px;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
     }
     h1 {
       margin: 0;
-      font-size: 16.5pt;
+      font-size: 16pt;
       letter-spacing: 0.04em;
       color: #0f172a;
     }
     .contact-line {
-      margin-top: 3px;
-      font-size: 8.8pt;
+      margin-top: 2.5px;
+      font-size: 8.6pt;
       color: #334155;
     }
     .contact-line a {
@@ -41,22 +41,22 @@
       text-decoration: none;
     }
     section {
-      margin-bottom: 8.5px;
+      margin-bottom: 7px;
     }
     h2 {
-      margin: 0 0 4.5px;
-      font-size: 10pt;
+      margin: 0 0 3.5px;
+      font-size: 9.6pt;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #0f172a;
       border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 2px;
+      padding-bottom: 1.5px;
     }
     p {
       margin: 0;
     }
     .entry {
-      margin-bottom: 6px;
+      margin-bottom: 4.5px;
     }
     .entry:last-child {
       margin-bottom: 0;
@@ -68,33 +68,28 @@
     .org-line {
       font-weight: 700;
       color: #0f172a;
-      margin-bottom: 2px;
+      margin-bottom: 1.5px;
     }
     .meta {
       color: #334155;
-      font-size: 9pt;
+      font-size: 8.7pt;
     }
     .date-inline {
       font-weight: 400;
-      font-size: 9pt;
+      font-size: 8.7pt;
       color: #475569;
     }
     .tech-inline {
       font-weight: 400;
       color: #475569;
-      font-size: 8.8pt;
+      font-size: 8.6pt;
     }
     ul {
-      margin: 2.5px 0 0;
-      padding-left: 16px;
+      margin: 2px 0 0;
+      padding-left: 15px;
     }
     li {
-      margin-bottom: 2px;
-    }
-    .additional-line {
-      margin-top: 4.5px;
-      font-size: 9pt;
-      color: #1f2937;
+      margin-bottom: 1.5px;
     }
     .plain-list {
       margin: 0;
@@ -102,7 +97,7 @@
       list-style: none;
     }
     .plain-list li {
-      margin-bottom: 2.5px;
+      margin-bottom: 2px;
     }
   </style>
 </head>
@@ -174,24 +169,35 @@
   <section>
     <h2>Technical Projects</h2>
     <div class="entry">
-      <div class="title">E-commerce QA Automation Portfolio <span class="tech-inline">| JavaScript, Playwright, Node.js, POM, GitHub Actions</span></div>
+      <div class="title">E-commerce QA Automation Portfolio (Independent Project) <span class="tech-inline">| JavaScript, Playwright, Node.js, POM, GitHub Actions</span></div>
       <ul>
-        <li>Developed UI and REST API automation suites using Playwright, covering SauceDemo and DummyJSON.</li>
-        <li>Implemented 21 UI tests and 13 API tests, achieving 34/34 passing tests.</li>
-        <li>Documented 44 test cases with screenshot evidence and integrated automated test execution with GitHub Actions CI.</li>
+        <li>Developed UI and REST API automation suites for SauceDemo and DummyJSON, implementing 21 UI tests and 13 API tests with 34/34 passing tests.</li>
+        <li>Applied Page Object Model (POM) to build reusable test components and improve test maintainability.</li>
+        <li>Documented 44 test cases with expected results and screenshot evidence, and integrated automated test execution through GitHub Actions CI.</li>
       </ul>
     </div>
     <div class="entry">
       <div class="title">Personalized Learning Path Recommendation System (Final Year Project) <span class="tech-inline">| Kotlin, Android Studio, Firebase, Gemini API</span></div>
       <ul>
-        <li>Developed an Android learning application featuring user authentication, learning progress tracking, quizzes, points, and attempt history.</li>
+        <li>Developed an Android learning application with user authentication, learning progress tracking, quizzes, points, and attempt history using Firebase.</li>
         <li>Integrated Gemini API for AI-generated study summaries and quizzes, with a fallback question bank.</li>
-        <li>Implemented rule-based learning level recommendations based on quiz performance.</li>
+        <li>Implemented a weighted recommendation algorithm (Quiz 70%, Practice 20%, Attempts 10%) to evaluate learning performance and classify learners into Easy, Medium, and Hard levels.</li>
       </ul>
     </div>
-    <p class="additional-line">
-      <strong>Additional Projects:</strong> Double DQN Platform Game (Python, Reinforcement Learning; Jun – Sep 2026) | Marker-Based Augmented Reality Experience (Unity, 3D Animation; Jun – Sep 2026)
-    </p>
+    <div class="entry">
+      <div class="title">Double DQN Platform Game <span class="tech-inline">| Python, PyTorch, Reinforcement Learning, Double DQN</span> <span class="date-inline">| Jun 2026 – Sep 2026</span></div>
+      <ul>
+        <li>Designed and implemented a Double Deep Q-Network (Double DQN) agent to learn autonomous decision-making in a 2D platform game.</li>
+        <li>Developed the agent training workflow using game-state observations, action selection, reward feedback, and experience replay to improve gameplay strategies.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="title">Marker-Based Augmented Reality (AR) Experience <span class="tech-inline">| Unity, C#, Marker-Based AR, 3D Animation</span> <span class="date-inline">| Jun 2026 – Sep 2026</span></div>
+      <ul>
+        <li>Developed a marker-based AR application in Unity, enabling real-world image markers to trigger corresponding interactive 3D models.</li>
+        <li>Implemented marker recognition, 3D model rendering, and animations to create an interactive augmented reality experience.</li>
+      </ul>
+    </div>
   </section>
 
   <section>

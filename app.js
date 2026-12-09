@@ -121,7 +121,7 @@ const FEATURED_PROJECTS = [
         "User authentication and persistent profile/progress management via Firebase Auth & Cloud Firestore.",
         "Quiz functionality with points tracking and attempt history logging.",
         "AI-generated learning summaries and quizzes via Gemini API, protected by a fallback question bank.",
-        "Transparent rule-based personalized learning path recommendation: Score < 40 → Easy, 40–69 → Medium, 70 and above → Hard."
+        "Transparent weighted rule-based recommendation algorithm (Quiz 70%, Practice 20%, Attempts 10%) classifying learners into Easy (<40), Medium (40–69), and Hard (≥70)."
       ],
       contributions:
         "Sole developer for the Honours Final Year Project: designed the Firestore data structure, Kotlin UI/logic, Gemini API integration with fallback handling, and rule-based recommendation thresholds.",
@@ -156,7 +156,7 @@ const FEATURED_PROJECTS = [
     period: "Jun 2026 – Sep 2026 · Academic Project",
     shortDesc:
       "Applied the Double DQN reinforcement learning algorithm in Python to a 2D platform game environment to study autonomous agent decision-making.",
-    tech: ["Python", "Double DQN", "Reinforcement Learning", "2D Platform Environment"],
+    tech: ["Python", "PyTorch", "Double DQN", "Reinforcement Learning"],
     image: "",
     archNodes: ["2D Game State", "Online Q-Network (Action Selection)", "Target Q-Network (Evaluation)", "Agent Policy Update"],
     visualCaption: "Reinforcement Learning Loop Overview (No fabricated metrics shown)",
@@ -204,7 +204,7 @@ const FEATURED_PROJECTS = [
     period: "Jun 2026 – Sep 2026 · Academic Project",
     shortDesc:
       "Built a marker-based Augmented Reality experience in Unity that detects physical markers to overlay interactive 3D objects and animations onto real-world environments.",
-    tech: ["Unity", "Marker-Based AR", "Interactive 3D Objects", "Animations"],
+    tech: ["Unity", "C#", "Marker-Based AR", "3D Animation"],
     image: "",
     archNodes: ["Camera Feed", "Physical Marker Detection", "Unity AR Tracking", "3D Object & Animation Overlay"],
     visualCaption: "Marker-Based AR Pipeline Overview",
