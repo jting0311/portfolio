@@ -61,12 +61,6 @@
     .entry:last-child {
       margin-bottom: 0;
     }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-    }
     .title {
       font-weight: 700;
       color: #0f172a;
@@ -80,10 +74,10 @@
       color: #334155;
       font-size: 9pt;
     }
-    .date {
-      font-size: 8.8pt;
+    .date-inline {
+      font-weight: 400;
+      font-size: 9pt;
       color: #475569;
-      white-space: nowrap;
     }
     .tech-inline {
       font-weight: 400;
@@ -98,7 +92,7 @@
       margin-bottom: 2px;
     }
     .additional-line {
-      margin-top: 4px;
+      margin-top: 4.5px;
       font-size: 9pt;
       color: #1f2937;
     }
@@ -133,79 +127,6 @@
   </section>
 
   <section>
-    <h2>Education</h2>
-    <div class="org-line">Universiti Tunku Abdul Rahman (UTAR) | Kampar, Perak</div>
-    <div class="entry">
-      <div class="row">
-        <span class="title">Bachelor of Information Systems Engineering (Honours), Major in Software Development</span>
-        <span class="date">Oct 2023 – Oct 2026</span>
-      </div>
-      <div class="meta">CGPA: 3.80/4.00 | First Class Honours</div>
-    </div>
-    <div class="entry">
-      <div class="row">
-        <span class="title">Foundation in Arts</span>
-        <span class="date">Oct 2022 – May 2023</span>
-      </div>
-      <div class="meta">CGPA: 3.88/4.00 | President's List</div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Work Experience</h2>
-    <div class="org-line">Asterisk Digital Sdn. Bhd. (Nyxhub)</div>
-    <div class="entry">
-      <div class="row">
-        <span class="title">Part-Time Developer</span>
-        <span class="date">Oct 2025 – Jul 2026</span>
-      </div>
-      <ul>
-        <li>Developed frontend and backend application features based on business requirements and structured data processing.</li>
-        <li>Contributed to application logic, ownership management, and business rule validation.</li>
-        <li>Investigated software issues, performed troubleshooting, and supported defect resolution.</li>
-      </ul>
-    </div>
-    <div class="entry">
-      <div class="row">
-        <span class="title">Full-Stack Developer Intern</span>
-        <span class="date">Jun 2025 – Oct 2025</span>
-      </div>
-      <ul>
-        <li>Developed frontend and backend application features aligned with business requirements.</li>
-        <li>Integrated AI APIs and contributed to ownership management and organizational hierarchy functionality.</li>
-        <li>Investigated reported software issues and supported troubleshooting and resolution.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Technical Projects</h2>
-    <div class="entry">
-      <div class="row">
-        <span class="title">E-commerce QA Automation Portfolio <span class="tech-inline">| JavaScript, Playwright, Node.js, POM, GitHub Actions</span></span>
-      </div>
-      <ul>
-        <li>Developed UI and REST API automation suites using Playwright, covering SauceDemo and DummyJSON.</li>
-        <li>Implemented 21 UI tests and 13 API tests, achieving 34/34 passing tests.</li>
-        <li>Documented 44 test cases with screenshot evidence and integrated automated test execution through GitHub Actions CI.</li>
-      </ul>
-    </div>
-    <div class="entry">
-      <div class="row">
-        <span class="title">Personalized Learning Path Recommendation System (Final Year Project) <span class="tech-inline">| Kotlin, Android Studio, Firebase, Gemini API</span></span>
-      </div>
-      <ul>
-        <li>Developed an Android learning application featuring user authentication, learning progress tracking, quizzes, points, and attempt history.</li>
-        <li>Integrated Gemini API for AI-generated study summaries and quizzes, with a fallback question bank.</li>
-        <li>Implemented rule-based learning level recommendations based on quiz performance.</li>
-      </ul>
-    </div>
-    <p class="additional-line">
-      <strong>Additional Projects:</strong> Double DQN Platform Game (Python, Reinforcement Learning) | Marker-Based Augmented Reality Experience (Unity, 3D Animation)
-    </p>
-  </section>
-
-  <section>
     <h2>Technical Skills</h2>
     <ul class="plain-list">
       <li><strong>Programming Languages:</strong> JavaScript, TypeScript, Java, Kotlin, Python, C#, C++, PHP, SQL, HTML, CSS</li>
@@ -217,12 +138,66 @@
   </section>
 
   <section>
+    <h2>Work Experience</h2>
+    <div class="org-line">Asterisk Digital Sdn. Bhd. (Nyxhub)</div>
+    <div class="entry">
+      <div class="title">Part-Time Developer <span class="date-inline">| Oct 2025 – Jul 2026</span></div>
+      <ul>
+        <li>Developed frontend and backend application features based on business requirements and structured data processing.</li>
+        <li>Contributed to application logic, ownership management, and business rule validation.</li>
+        <li>Investigated software issues, performed troubleshooting, and supported defect resolution.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="title">Full-Stack Developer Intern <span class="date-inline">| Jun 2025 – Oct 2025</span></div>
+      <ul>
+        <li>Developed frontend and backend application features aligned with business requirements.</li>
+        <li>Integrated AI APIs and contributed to ownership management and organizational hierarchy functionality.</li>
+        <li>Investigated reported software issues and supported troubleshooting and resolution.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="org-line">Universiti Tunku Abdul Rahman (UTAR) | Kampar, Perak</div>
+    <div class="entry">
+      <div class="title">Bachelor of Information Systems Engineering (Honours), Major in Software Development <span class="date-inline">| Oct 2023 – Oct 2026</span></div>
+      <div class="meta">CGPA: 3.80/4.00 | First Class Honours</div>
+    </div>
+    <div class="entry">
+      <div class="title">Foundation in Arts <span class="date-inline">| Oct 2022 – May 2023</span></div>
+      <div class="meta">CGPA: 3.88/4.00 | President's List</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Projects</h2>
+    <div class="entry">
+      <div class="title">E-commerce QA Automation Portfolio <span class="tech-inline">| JavaScript, Playwright, Node.js, POM, GitHub Actions</span></div>
+      <ul>
+        <li>Developed UI and REST API automation suites using Playwright, covering SauceDemo and DummyJSON.</li>
+        <li>Implemented 21 UI tests and 13 API tests, achieving 34/34 passing tests.</li>
+        <li>Documented 44 test cases with screenshot evidence and integrated automated test execution with GitHub Actions CI.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="title">Personalized Learning Path Recommendation System (Final Year Project) <span class="tech-inline">| Kotlin, Android Studio, Firebase, Gemini API</span></div>
+      <ul>
+        <li>Developed an Android learning application featuring user authentication, learning progress tracking, quizzes, points, and attempt history.</li>
+        <li>Integrated Gemini API for AI-generated study summaries and quizzes, with a fallback question bank.</li>
+        <li>Implemented rule-based learning level recommendations based on quiz performance.</li>
+      </ul>
+    </div>
+    <p class="additional-line">
+      <strong>Additional Projects:</strong> Double DQN Platform Game (Python, Reinforcement Learning; Jun – Sep 2026) | Marker-Based Augmented Reality Experience (Unity, 3D Animation; Jun – Sep 2026)
+    </p>
+  </section>
+
+  <section>
     <h2>Leadership &amp; Languages</h2>
     <ul class="plain-list">
-      <li class="row">
-        <span><strong>Committee Member, UTAR Finance &amp; Investment Society</strong></span>
-        <span class="date">Oct 2024 – Oct 2025</span>
-      </li>
+      <li><strong>Committee Member, UTAR Finance &amp; Investment Society</strong> <span class="date-inline">| Oct 2024 – Oct 2025</span></li>
       <li><strong>Languages:</strong> English, Mandarin Chinese, Malay</li>
     </ul>
   </section>
