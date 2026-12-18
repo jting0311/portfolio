@@ -104,8 +104,52 @@ const FEATURED_PROJECTS = [
     period: "Oct 2025 – Oct 2026 · Final Year Project (UTAR)",
     shortDesc:
       "Android learning app built with Kotlin, Firebase Auth, Cloud Firestore, and Gemini API — featuring AI-generated summaries/quizzes with a fallback question bank and transparent rule-based level recommendations.",
-    tech: ["Kotlin", "Android Studio", "Firebase Auth", "Cloud Firestore", "Gemini API", "Rule-Based Logic"],
-    image: "./assets/fyp-rewards.png",
+    tech: ["Kotlin", "Jetpack Compose", "Firebase Auth", "Cloud Firestore", "Gemini API", "Rule-Based Logic"],
+    image: "./assets/fyp/dashboard.png",
+    gallery: [
+      {
+        src: "./assets/fyp/dashboard.png",
+        label: "Dashboard",
+        title: "Learner Dashboard & Course Hub",
+        desc: "Jetpack Compose home screen with Continue Learning progress, daily streak tracker, course search, and status filters.",
+        type: "mobile"
+      },
+      {
+        src: "./assets/fyp/personalized-path.png",
+        label: "Personalized Path",
+        title: "Adaptive Personalized Learning Path",
+        desc: "Rule-based difficulty progression adapting chapters dynamically (Easy → Medium) based on quiz performance and mastery metrics.",
+        type: "mobile"
+      },
+      {
+        src: "./assets/fyp/ai-summary.png",
+        label: "AI Summary",
+        title: "Gemini API — AI Key Points Summary",
+        desc: "AI-generated chapter key ideas via Google Gemini API presented as structured review cards with cached and fallback resilience.",
+        type: "mobile"
+      },
+      {
+        src: "./assets/fyp/quiz-result.png",
+        label: "Quiz Result",
+        title: "Chapter Quiz Evaluation & Targeted Support",
+        desc: "Official quiz results tracking attempts (1 of 3), score percentage, next-chapter unlock, and optional targeted practice recommendations.",
+        type: "mobile"
+      },
+      {
+        src: "./assets/fyp/course-analysis.png",
+        label: "Course Analytics",
+        title: "Course Mastery & Topic Analytics",
+        desc: "Topic-level mastery breakdown (Needs Practice, Developing, Strong) highlighting weak topics for focused revision.",
+        type: "mobile"
+      },
+      {
+        src: "./assets/fyp/system-architecture.png",
+        label: "Architecture",
+        title: "4-Layer System Architecture",
+        desc: "MVVM + Repository architecture connecting Jetpack Compose UI, Personalization & Analytics Business Logic, Firebase Auth/Firestore, and Google Gemini API.",
+        type: "diagram"
+      }
+    ],
     archNodes: ["Kotlin Android App", "Firebase Auth + Firestore", "Gemini API (+ Fallback Bank)", "Rule Engine (<40 / 40–69 / 70+)"],
     visualCaption: "System Workflow Overview",
     githubUrl: "https://github.com/jting0311/PersonalizedLearningPath",
@@ -438,6 +482,7 @@ let currentQaTab = "overview";
 let currentQaFilter = "all";
 let activeModalProject = null;
 let activeModalLens = "dev";
+let activeModalGalleryIdx = 0;
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -601,17 +646,34 @@ function renderFeaturedProjects() {
         : "BA & Business Logic Highlight";
 
   container.innerHTML = FEATURED_PROJECTS.map((proj) => {
-    const visualHtml = proj.image
-      ? `<img src="${proj.image}" alt="${proj.title} screenshot" loading="lazy" />`
-      : `<span class="thumb-badge">${proj.number} · ARCHITECTURE SUMMARY</span>
-         <div class="arch-flow">${proj.archNodes
-           .map((node, idx) =>
-             idx < proj.archNodes.length - 1
-               ? `<span class="arch-node">${node}</span><span class="arch-arrow">→</span>`
-               : `<span class="arch-node">${node}</span>`
-           )
-           .join("")}</div>
-         <p class="thumb-hint">${proj.visualCaption}</p>`;
+    const mobileScreens = (proj.gallery || []).filter((g) => g.type === "mobile").slice(0, 3);
+    const visualHtml =
+      mobileScreens.length >= 3
+        ? `<div class="thumb-showcase" aria-hidden="true">
+             ${mobileScreens
+               .map(
+                 (item, i) => `
+               <div class="phone-frame ${i === 1 ? "phone-frame-center" : ""}">
+                 <img src="${item.src}" alt="${item.title}" loading="lazy" />
+               </div>`
+               )
+               .join("")}
+           </div>
+           <div class="thumb-showcase-meta">
+             <span class="thumb-badge">${proj.gallery.length} Visuals · App UI + Architecture</span>
+             <span class="thumb-hint">Click to inspect gallery</span>
+           </div>`
+        : proj.image
+          ? `<img src="${proj.image}" alt="${proj.title} screenshot" loading="lazy" />`
+          : `<span class="thumb-badge">${proj.number} · ARCHITECTURE SUMMARY</span>
+             <div class="arch-flow">${proj.archNodes
+               .map((node, idx) =>
+                 idx < proj.archNodes.length - 1
+                   ? `<span class="arch-node">${node}</span><span class="arch-arrow">→</span>`
+                   : `<span class="arch-node">${node}</span>`
+               )
+               .join("")}</div>
+             <p class="thumb-hint">${proj.visualCaption}</p>`;
 
     const chipsHtml = proj.tech.map((t) => `<span class="chip">${t}</span>`).join("");
     const highlightLine = proj.lenses[previewLensKey][0];
@@ -1153,22 +1215,13 @@ function openProjectModal(projectId) {
 
   activeModalProject = proj;
   activeModalLens = currentRole === "all" ? "dev" : currentRole;
+  activeModalGalleryIdx = 0;
 
   $("#modalCategory").textContent = `${proj.number} · ${proj.category}`;
   $("#modalTitle").textContent = proj.title;
   $("#modalPeriod").textContent = proj.period;
 
-  $("#modalMedia").innerHTML = proj.image
-    ? `<img src="${proj.image}" alt="${proj.title} screenshot" />`
-    : `<span class="thumb-badge">ARCHITECTURE / WORKFLOW SUMMARY</span>
-       <div class="arch-flow">${proj.archNodes
-         .map((node, idx) =>
-           idx < proj.archNodes.length - 1
-             ? `<span class="arch-node">${node}</span><span class="arch-arrow">→</span>`
-             : `<span class="arch-node">${node}</span>`
-         )
-         .join("")}</div>
-       <p class="thumb-hint">${proj.visualCaption}</p>`;
+  renderModalMedia();
 
   const d = proj.details;
   $("#modalDetailsGrid").innerHTML = `
@@ -1227,6 +1280,83 @@ function openProjectModal(projectId) {
   document.body.style.overflow = "hidden";
 }
 
+function renderModalMedia() {
+  const container = $("#modalMedia");
+  if (!container || !activeModalProject) return;
+  const proj = activeModalProject;
+
+  if (proj.gallery && proj.gallery.length > 0) {
+    const total = proj.gallery.length;
+    const idx = ((activeModalGalleryIdx % total) + total) % total;
+    activeModalGalleryIdx = idx;
+    const item = proj.gallery[idx];
+    const stageClass = item.type === "diagram" ? "gallery-stage is-diagram" : "gallery-stage is-mobile";
+
+    container.innerHTML = `
+      <div class="modal-gallery">
+        <div class="${stageClass}">
+          <button type="button" class="gallery-nav gallery-prev" aria-label="Previous visual">‹</button>
+          <a class="gallery-img-link" href="${item.src}" target="_blank" rel="noopener noreferrer" title="Open full size in new tab">
+            <img src="${item.src}" alt="${item.title}" />
+          </a>
+          <button type="button" class="gallery-nav gallery-next" aria-label="Next visual">›</button>
+        </div>
+        <div class="gallery-caption-bar">
+          <div>
+            <div class="gallery-caption-title">
+              <span class="mono-label">${idx + 1} / ${total} · ${item.type === "diagram" ? "ARCHITECTURE DIAGRAM" : "APP SCREENSHOT"}</span>
+              <strong>${item.title}</strong>
+            </div>
+            <p class="gallery-caption-desc">${item.desc}</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="${item.src}" target="_blank" rel="noopener noreferrer">Full Size ↗</a>
+        </div>
+        <div class="gallery-thumbs" role="tablist" aria-label="Project visuals">
+          ${proj.gallery
+            .map(
+              (g, i) => `
+            <button type="button" class="gallery-thumb-btn ${i === idx ? "active" : ""}" data-gallery-idx="${i}" role="tab" aria-selected="${i === idx}">
+              <span class="gallery-thumb-preview ${g.type === "diagram" ? "is-diagram" : ""}">
+                <img src="${g.src}" alt="${g.label}" loading="lazy" />
+              </span>
+              <span class="gallery-thumb-label">${g.label}</span>
+            </button>`
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    container.querySelector(".gallery-prev").addEventListener("click", () => {
+      activeModalGalleryIdx = (activeModalGalleryIdx - 1 + total) % total;
+      renderModalMedia();
+    });
+    container.querySelector(".gallery-next").addEventListener("click", () => {
+      activeModalGalleryIdx = (activeModalGalleryIdx + 1) % total;
+      renderModalMedia();
+    });
+    container.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeModalGalleryIdx = Number(btn.dataset.galleryIdx);
+        renderModalMedia();
+      });
+    });
+    return;
+  }
+
+  container.innerHTML = proj.image
+    ? `<img src="${proj.image}" alt="${proj.title} screenshot" />`
+    : `<span class="thumb-badge">ARCHITECTURE / WORKFLOW SUMMARY</span>
+       <div class="arch-flow">${proj.archNodes
+         .map((node, idx) =>
+           idx < proj.archNodes.length - 1
+             ? `<span class="arch-node">${node}</span><span class="arch-arrow">→</span>`
+             : `<span class="arch-node">${node}</span>`
+         )
+         .join("")}</div>
+       <p class="thumb-hint">${proj.visualCaption}</p>`;
+}
+
 function renderModalLens() {
   if (!activeModalProject) return;
   $$(".modal-tab").forEach((tab) => {
@@ -1280,8 +1410,18 @@ function bindEvents() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !$("#projectModal").hidden) {
+    if ($("#projectModal").hidden) return;
+    if (e.key === "Escape") {
       closeProjectModal();
+    } else if (activeModalProject && activeModalProject.gallery && activeModalProject.gallery.length > 1) {
+      if (e.key === "ArrowRight") {
+        activeModalGalleryIdx = (activeModalGalleryIdx + 1) % activeModalProject.gallery.length;
+        renderModalMedia();
+      } else if (e.key === "ArrowLeft") {
+        activeModalGalleryIdx =
+          (activeModalGalleryIdx - 1 + activeModalProject.gallery.length) % activeModalProject.gallery.length;
+        renderModalMedia();
+      }
     }
   });
 
